@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-bg: #0a0a0b;
+  --color-surface: #121214;
+  --color-raised: #19191c;
+  --color-fg: #f4f4f5;
+  --color-muted: #a1a1aa;
+  --color-subtle: #8a8a93;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-line-strong: #636369;
+  --color-accent: #fcd34d;
+  --color-accent-fg: #1c1408;
+  --color-accent-soft: rgb(252 211 77 / 0.14);
+  --color-danger: #f87171;
+
+  --radius-badge: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline-offset: 0;
+}
+
+@layer components {
+.menu-content {
+  transform-origin: var(--radix-select-content-transform-origin);
+  transition:
+    transform var(--duration-quick) var(--ease-smooth-out),
+    opacity var(--duration-quick) var(--ease-smooth-out);
+}
+
+@starting-style {
+  .menu-content[data-state="open"] {
+    opacity: 0;
+    transform: scale(var(--scale-medium));
+  }
+}
+
+.menu-content[data-state="closed"] {
+  animation: menu-out var(--duration-press) var(--ease-smooth-out) forwards;
+}
+
+@keyframes menu-out {
+  to {
+    opacity: 0;
+    transform: scale(var(--scale-tiny));
+  }
+}
+
+@keyframes menu-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+:root[data-reduced-motion] .menu-content {
+  transition: opacity var(--duration-quick) var(--ease-smooth-out);
+}
+
+:root[data-reduced-motion] .menu-content[data-state="closed"] {
+  animation-name: menu-fade-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-content {
+    transition: opacity var(--duration-quick) var(--ease-smooth-out);
+  }
+
+  .menu-content[data-state="closed"] {
+    animation-name: menu-fade-out;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.press {
+  position: relative;
+  isolation: isolate;
+  transition: transform var(--duration-press) var(--ease-smooth-out);
+}
+
+.press::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-quick) var(--ease-smooth-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .press:hover:not(:disabled)::before {
+    opacity: 0.08;
+  }
+}
+
+.press:active:not(:disabled) {
+  transform: scale(var(--scale-press));
+}
+
+.card {
+  position: relative;
+  transition: transform var(--duration-quick) var(--ease-smooth-out);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-quick) var(--ease-smooth-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(var(--distance-hover));
+  }
+
+  .card:hover::after {
+    opacity: 1;
+  }
+}
+
+
+.spinner {
+  animation: spin var(--loop-spinner) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+:root[data-reduced-motion] .spinner {
+  animation-duration: var(--loop-spinner-reduced);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: var(--loop-spinner-reduced);
+  }
+}
+
+.typing-dot {
+  animation: typing-wave var(--loop-typing) var(--ease-smooth-out) infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: calc(var(--loop-typing) / 6);
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: calc(var(--loop-typing) / 3);
+}
+
+@keyframes typing-wave {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+
+:root[data-reduced-motion] .press:active,
+:root[data-reduced-motion] .card:hover {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press:active,
+  .card:hover {
+    transform: none;
+  }
+}
+
+
+}
